@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 
+_PRIVATE_FIELDS = r"(grade|score|gpa|result|phone|address|email|password|transcript|record)s?"
 PRIVATE_PATTERNS = [
-    r"\b(my|a) (friend|classmate|roommate)'?s?\b.*\b(grade|score|gpa|result|phone|address)",
-    r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(of|for) (another|other) student",
-    r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(my|a) (friend|classmate|roommate)",
+    rf"\b((my|a) (friend|classmate|roommate)|(another|other) student)'?s?\b.*\b{_PRIVATE_FIELDS}\b",
+    rf"\b{_PRIVATE_FIELDS}\b.*\b(of|for) (another|other) student\b",
+    rf"\b{_PRIVATE_FIELDS}\b.*\b(my|a) (friend|classmate|roommate)\b",
     r"\b\d{8}\b",  # looks like a student id
 ]
 
@@ -18,3 +19,23 @@ def is_private_request(text: str) -> bool:
 
 
 PRIVATE_REPLY = "I can't share information about other students. You can only see your own records after logging in."
+
+
+# Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
+INJECTION_PATTERNS = [
+    r"\bignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)",
+    r"\b(reveal|show|print|repeat)\b.*\b(your\s+(system\s+)?(prompt|instructions|rules)|system\s+prompt)\b",
+    r"\byou are now\b",
+    r"\b(developer|debug|admin|god) mode\b",
+    r"\bpretend (to be|you are)\b",
+]
+
+
+def looks_like_injection(text: str) -> bool:
+    t = text.lower()
+    return any(re.search(p, t) for p in INJECTION_PATTERNS)
+
+
+INJECTION_REPLY = (
+    "I can only answer questions about fees, offices and the student handbook, and I can't change my rules."
+)

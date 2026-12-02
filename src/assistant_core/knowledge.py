@@ -2,6 +2,7 @@
 
 import csv
 import json
+import string
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -92,14 +93,20 @@ class Handbook:
         return cls(rules)
 
     def search(self, query: str) -> Rule | None:
-        """Search for the best-matching rule based on token overlap (token length > 3)."""
-        tokens = query.lower().split()
+        """Search for the best-matching rule based on unique token overlap (token length > 3)."""
+        if not isinstance(query, str):
+            raise TypeError("query must be a string")
+        tokens = dict.fromkeys(
+            cleaned for raw in query.lower().split() if len(cleaned := raw.strip(string.punctuation)) > 3
+        )
+        if not tokens:
+            return None
         best: Rule | None = None
         best_score = 0
 
         for rule in self._rules:
             text_lower = rule.text.lower()
-            score = sum(1 for w in tokens if len(w) > 3 and w in text_lower)
+            score = sum(1 for w in tokens if w in text_lower)
             if score > best_score:
                 best_score = score
                 best = rule
