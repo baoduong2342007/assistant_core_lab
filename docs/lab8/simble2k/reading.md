@@ -1,0 +1,3 @@
+# Lab 08 · H2 Reading Reflection (`simble2k`)
+
+From [OWASP LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), I learned that untrusted user inputs can override system rules or coax an assistant into leaking hidden instructions and bypassing scope boundaries when inputs are routed straight to tools or an LLM. To defend against this, we enforce deterministic pre-routing guardrails (`looks_like_injection` and `is_private_request` in `src/assistant_core/guard.py`) before any tool or model call, paired with automated [pytest](https://docs.pytest.org/en/stable/getting-started.html) regression and non-false-positive control tests so future edits cannot silently reintroduce bypasses.

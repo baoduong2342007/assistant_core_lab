@@ -1,0 +1,48 @@
+﻿....FFF                                                                  [100%]
+================================== FAILURES ===================================
+___________________________ test_bug1_average_empty ___________________________
+
+    def test_bug1_average_empty():
+>       assert average([]) == 0.0
+
+test_grades_utils.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scores = []
+
+    def average(scores: list[float]) -> float:
+        """Average of the scores, rounded to 2 decimals. An empty list gives 0.0."""
+>       return round(sum(scores) / len(scores), 2)
+E       ZeroDivisionError: division by zero
+
+grades_utils.py:6: ZeroDivisionError
+__________________________ test_bug2_top_n_returns_n __________________________
+
+    def test_bug2_top_n_returns_n():
+        scores = {"An": 9, "Binh": 7, "Chi": 8, "Dung": 8}
+>       assert top_n(scores, 3) == ["An", "Chi", "Dung"]
+E       AssertionError: assert ['An', 'Chi'] == ['An', 'Chi', 'Dung']
+E         
+E         Right contains one more item: 'Dung'
+E         Use -v to get more diff
+
+test_grades_utils.py:29: AssertionError
+___________________ test_bug3_add_grade_new_book_each_time ____________________
+
+    def test_bug3_add_grade_new_book_each_time():
+        book_a = add_grade("An", 8.0)
+        book_b = add_grade("Binh", 6.0)
+>       assert book_a == {"An": [8.0]}
+E       AssertionError: assert {'An': [8.0], 'Binh': [6.0]} == {'An': [8.0]}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'Binh': [6.0]}
+E         Use -v to get more diff
+
+test_grades_utils.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED test_grades_utils.py::test_bug1_average_empty - ZeroDivisionError: div...
+FAILED test_grades_utils.py::test_bug2_top_n_returns_n - AssertionError: asse...
+FAILED test_grades_utils.py::test_bug3_add_grade_new_book_each_time - Asserti...
+3 failed, 4 passed in 0.08s
