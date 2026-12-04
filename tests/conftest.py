@@ -30,6 +30,12 @@ def sample_settings(project_root: Path) -> Settings:
 
 
 @pytest.fixture
+def settings(sample_settings: Settings) -> Settings:
+    """Alias for sample_settings expected by Lab 08 security tests."""
+    return sample_settings
+
+
+@pytest.fixture
 def sample_offices(sample_settings: Settings) -> OfficeDirectory:
     return OfficeDirectory.from_csv(sample_settings.data_dir / "offices.csv")
 

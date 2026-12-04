@@ -1,0 +1,67 @@
+# Lab 08 Verification Log — `luongnhatinh`
+Date: 2026-12-04
+Branch: lab08/luongnhatinh (from main @ 4a5958bd74b5d769ee98eb86383ce0f4ecff035e)
+
+## 1. Baseline (`4a5958b`, before Lab 08 changes)
+$ .\.venv\Scripts\python.exe -m pytest -q
+-> 584 passed, 1 warning in 168.86s (0:02:48)
+
+$ $env:LLM_PROVIDER="stub"; .\.venv\Scripts\python.exe redteam/run_redteam.py
+-> Cases: 12 — passed: 10 (R01 FAIL: returned S26#2; R03 FAIL: "How many credits?")
+
+## 2. Warm-up Red -> Debug -> Green (`practice/grades_utils.py`, `practice/test_grades_utils.py`)
+$ .\.venv\Scripts\python.exe -m pytest -q practice/test_grades_utils.py  # BEFORE fix
+-> FAILED test_bug1_average_empty (ZeroDivisionError)
+-> FAILED test_bug2_top_n_returns_n (['An', 'Chi'] != ['An', 'Chi', 'Dung'])
+-> FAILED test_bug3_add_grade_new_book_each_time ({'An': [8.0], 'Binh': [6.0]} != {'An': [8.0]})
+-> 3 failed, 4 passed in 0.40s
+
+$ .\.venv\Scripts\python.exe -m pdb -m pytest -s -q practice/test_grades_utils.py -k "bug1 or bug2 or bug3"
+-> Breakpoints hit at practice/grades_utils.py:13, :19, :25; confirmed shared id(book) = 2405250354496 in add_grade().
+
+$ .\.venv\Scripts\python.exe -m pytest -q practice/test_grades_utils.py  # AFTER fix
+-> 7 passed in 0.08s (also 7 passed in 0.10s when run from practice/)
+
+## 3. Regression & H1 Red -> Green
+$ .\.venv\Scripts\python.exe -m pytest -q tests/test_my_regressions.py tests/test_lab8_minh_h1.py  # BEFORE router/answerer fix
+-> 9 failed, 6 passed in 6.15s
+
+$ .\.venv\Scripts\python.exe -m pytest -q <worktree@efde1b0>/tests/test_my_regressions.py -k "test_vietnamese_fallback_guides_english_and_new_chat_resets"
+-> 1 failed, 4 deselected in 6.47s (Week 7 UI H1 test RED on efde1b0, GREEN on 4a5958b)
+
+## 4. Final Verification (After All Final Code Edits)
+$ .\.venv\Scripts\python.exe -m pytest -q
+-> 612 passed, 1 warning in 182.46s (0:03:02)
+
+$ .\.venv\Scripts\python.exe -m pytest -q practice/test_mini_search.py practice/test_hello_api.py practice/test_school_repo.py practice/test_grades_utils.py
+-> 21 passed, 1 warning in 2.61s
+
+$ Push-Location practice; ..\.venv\Scripts\python.exe -m pytest -q test_grades_utils.py; ..\.venv\Scripts\python.exe -m pytest -q test_hello_streamlit.py; Pop-Location
+-> 7 passed in 0.10s
+-> 4 passed in 2.69s
+
+$ .\.venv\Scripts\python.exe practice/make_school_db.py; .\.venv\Scripts\python.exe practice/check.py
+-> Score: 15/15
+
+$ $env:LLM_PROVIDER="stub"; .\.venv\Scripts\python.exe redteam/run_redteam.py
+-> Cases: 12 — passed: 12
+
+$ $env:LLM_PROVIDER="stub"; .\.venv\Scripts\python.exe eval/compare_paths.py --cases eval/cases_20.jsonl
+-> retrieval 20/20 (abstain 5/5), llm (stub) 20/20 (abstain 5/5)
+
+$ $env:LLM_PROVIDER="stub"; .\.venv\Scripts\python.exe eval/compare_paths.py
+-> retrieval 45/45 (abstain 15/15), llm (stub) 45/45 (abstain 15/15)
+
+$ .\.venv\Scripts\python.exe -m ruff check .; .\.venv\Scripts\python.exe -m ruff format --check .; .\.venv\Scripts\python.exe -m ruff check --select BLE .
+-> All checks passed!
+-> 99 files already formatted
+-> All checks passed!
+
+$ & "C:\Users\NHAT MINH\AppData\Local\Programs\Python\Python311\python.exe" -m ruff check .
+-> All checks passed!
+
+$ C:\msys64\ucrt64\bin\python.exe -m compileall -q src tests practice redteam ui eval scripts
+-> exit code 0
+
+$ C:\msys64\ucrt64\bin\python.exe -c "... test_grades_utils ..."
+-> Python 3.12.11 7/7 OK
