@@ -26,4 +26,4 @@ Nhánh cá nhân `lab08/tqhuy0602`, bắt đầu từ `4a5958bd74b5d769ee98eb863
 - Part E chạy đỏ bằng cùng một tệp test và thư mục `ui/` từ `lab07/starter` tại `ea80fc97f747cadecde2262c9fd934eb2393c082`, trong thư mục tạm. Chạy xanh trên mốc nhóm đã có sửa của Huy ở `747468f`. Đối chiếu [báo cáo kỹ thuật Lab 07 của Huy](../../lab7/tqhuy0602/demo_results.md) và [phiếu thử người dùng](../../lab7/tqhuy0602/user_test_observations.md).
 - Từ root nhánh, chạy `python -m pytest -q`, rồi `python -m pytest -q practice/test_grades_utils.py` và `python -m ruff check .`.
 
-Báo cáo này có thể dùng làm nội dung draft PR cá nhân khi có nhánh đích. Review phần Dương được thực hiện khi có PR tương ứng. Việc nộp LMS chờ link PR và xác nhận cá nhân của Huy.
+Draft PR cá nhân dùng `main` làm đích tạm theo [PR Lab 08 của Minh](https://github.com/baoduong2342007/assistant_core_lab/pull/64) trong khi chờ nhánh bàn giao. Review phần Dương chờ PR tương ứng. Việc nộp LMS thực hiện riêng qua link PR.
