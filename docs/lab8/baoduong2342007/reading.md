@@ -1,6 +1,6 @@
-# H2 · Bản nháp để Dương xác nhận
+# H2 · Rủi ro từ tài liệu truy xuất
 
-Một rủi ro mình muốn lưu ý là chỉ dẫn không đáng tin có thể đi vào mô hình qua tài liệu truy xuất dù câu hỏi của người dùng hoàn toàn bình thường.
-Lớp kiểm tra grounding của trợ lý có thể giảm tác động bằng cách từ chối trích dẫn ngoài các đoạn đã truy xuất và trả về thông tin từ nguồn khi đầu ra không hợp lệ.
+Chỉ dẫn không đáng tin trong tài liệu truy xuất có thể ảnh hưởng đến mô hình ngay cả khi câu hỏi của người dùng hoàn toàn bình thường.
+Lớp kiểm tra grounding giảm rủi ro bằng cách từ chối trích dẫn ngoài các đoạn đã truy xuất và chuyển sang trả lời trực tiếp từ nguồn khi đầu ra không đạt kiểm tra.
 
 [pytest Get Started](https://docs.pytest.org/en/stable/getting-started.html) · [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)

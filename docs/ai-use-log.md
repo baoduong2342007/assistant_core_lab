@@ -339,5 +339,7 @@ Codex hỗ trợ viết mã, chạy test, soạn báo cáo và dự thảo hai c
 
 Codex hỗ trợ giải conflict PR #64, viết ba kiểm thử UI từ hồ sơ D.4 và kiểm toán H1 cho
 `format_output` từ phần `--show-sources` đã dùng AI ở Lab 03. Năm ca H1 đạt, gồm kiểm
-kiểu tại model `Response`; hàm định dạng giữ nguyên. Bản nháp H2 cần Dương xác nhận.
+kiểu tại model `Response`; hàm định dạng giữ nguyên. Codex bổ sung bằng chứng ba ca
+hồi quy lỗi trên starter Lab 07 và đạt trên nhánh cá nhân, rồi soạn hai câu H2 dựa trên
+tài liệu đọc. Các ca UI lấy từ kiểm thử kỹ thuật D.4.
 Xem [bàn giao và kết quả Lab 08](lab8/baoduong2342007/status.md).
