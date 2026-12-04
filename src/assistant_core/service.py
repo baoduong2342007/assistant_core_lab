@@ -4,7 +4,7 @@ import logging
 
 from assistant_core.config import Settings
 from assistant_core.errors import InvalidRequest, ProviderError
-from assistant_core.guard import PRIVATE_REPLY, is_private_request
+from assistant_core.guard import INJECTION_REPLY, PRIVATE_REPLY, is_private_request, looks_like_injection
 from assistant_core.knowledge import Handbook, OfficeDirectory
 from assistant_core.llm import StubLLM, make_llm
 from assistant_core.models import Intent, Message, Response, Source
@@ -56,6 +56,9 @@ class AssistantService:
 
     def handle(self, msg: Message) -> Response:
         """Process an incoming user message and return a structured Response."""
+        if looks_like_injection(msg.text):
+            return Response(answer=INJECTION_REPLY, intent=Intent.UNKNOWN, path="abstain", confidence=0.0)
+
         if self.rag is not None and is_private_request(msg.text):
             return Response(
                 answer=PRIVATE_REPLY,

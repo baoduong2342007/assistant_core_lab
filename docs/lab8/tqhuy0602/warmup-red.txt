@@ -1,0 +1,48 @@
+....FFF                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_bug1_average_empty ____________________________
+
+    def test_bug1_average_empty():
+>       assert average([]) == 0.0
+
+practice/test_grades_utils.py:28:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scores = []
+
+    def average(scores: list[float]) -> float:
+        """Average of the scores, rounded to 2 decimals. An empty list gives 0.0."""
+>       return round(sum(scores) / len(scores), 2)
+E       ZeroDivisionError: division by zero
+
+practice/grades_utils.py:13: ZeroDivisionError
+___________________ test_bug2_top_n_returns_n_in_rank_order ____________________
+
+    def test_bug2_top_n_returns_n_in_rank_order():
+        scores = {"Dung": 9, "Chi": 7, "Binh": 8, "An": 9}
+>       assert top_n(scores, 3) == ["An", "Dung", "Binh"]
+E       AssertionError: assert ['An', 'Dung'] == ['An', 'Dung', 'Binh']
+E
+E         Right contains one more item: 'Binh'
+E         Use -v to get more diff
+
+practice/test_grades_utils.py:33: AssertionError
+_______________ test_bug3_add_grade_uses_distinct_default_books ________________
+
+    def test_bug3_add_grade_uses_distinct_default_books():
+        first = add_grade("An", 8.0)
+        second = add_grade("Binh", 6.0)
+>       assert first == {"An": [8.0]}
+E       AssertionError: assert {'An': [8.0], 'Binh': [6.0]} == {'An': [8.0]}
+E
+E         Omitting 1 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'Binh': [6.0]}
+E         Use -v to get more diff
+
+practice/test_grades_utils.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED practice/test_grades_utils.py::test_bug1_average_empty - ZeroDivisionE...
+FAILED practice/test_grades_utils.py::test_bug2_top_n_returns_n_in_rank_order
+FAILED practice/test_grades_utils.py::test_bug3_add_grade_uses_distinct_default_books
+3 failed, 4 passed in 0.02s

@@ -34,7 +34,7 @@ class ChatResponse(BaseModel):
 
 class FeedbackIn(BaseModel):
     request_id: str = Field(min_length=1, max_length=64)
-    rating: int = Field(ge=-1, le=1, description="-1 = thumbs down, 0 = neutral, 1 = thumbs up")
+    rating: int = Field(strict=True, ge=-1, le=1, description="-1 = thumbs down, 0 = neutral, 1 = thumbs up")
     comment: str | None = Field(default=None, max_length=500)
 
 

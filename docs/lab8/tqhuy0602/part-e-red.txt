@@ -1,0 +1,90 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_failed_positive_feedback_keeps_action_available_for_retry ________
+
+chat_app = (AppTest(
+    _script_path='<starter>/ui/app.py',
+    default_timeout=3,
+    session_state={sessi...ook…')
+            }
+        )
+    }
+), [{'comment': None, 'rating': 1, 'request_id': 'synthetic-lab07-reply'}], [500])
+
+    def test_failed_positive_feedback_keeps_action_available_for_retry(chat_app):
+        app, feedback_requests, status = chat_app
+        status[0] = 500
+        helpful = next(button for button in app.button if button.label.startswith("👍"))
+        helpful.click().run()
+
+>       assert REQUEST_ID not in app.session_state.rated
+E       AssertionError: assert 'synthetic-lab07-reply' not in {'synthetic-lab07-reply'}
+E        +  where {'synthetic-lab07-reply'} = {session_id: '20903eaec1bb', $$ID-ea2101857060f78f47bbf8156956ddc0-None: None, $$ID-ca563d902548b6d2f466cc30533c3b0e-N...e-None': False, '$$ID-ea2101857060f78f47bbf8156956ddc0-None': None, '$$ID-0f35b7ca96b148e698bd7513550e5c2c-up1': True}}.rated
+E        +    where {session_id: '20903eaec1bb', $$ID-ea2101857060f78f47bbf8156956ddc0-None: None, $$ID-ca563d902548b6d2f466cc30533c3b0e-N...e-None': False, '$$ID-ea2101857060f78f47bbf8156956ddc0-None': None, '$$ID-0f35b7ca96b148e698bd7513550e5c2c-up1': True}} = AppTest(\n    _script_path='<starter>/ui/app.py',\n    default_timeout=3,\n    session_state={sessio...={\n                0: ChatInput(placeholder='Ask about fees, offices or the handbook…')\n            }\n        )\n    }\n).session_state
+
+tests/test_my_regressions.py:49: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+2026-12-04 16:06:38.318 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-04 16:06:38.368 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+________ test_negative_feedback_button_submits_the_matching_request_id _________
+
+chat_app = (AppTest(
+    _script_path='<starter>/ui/app.py',
+    default_timeout=3,
+    session_state={sessi...       0: ChatInput(placeholder='Ask about fees, offices or the handbook…')
+            }
+        )
+    }
+), [], [201])
+
+    def test_negative_feedback_button_submits_the_matching_request_id(chat_app):
+        app, feedback_requests, _ = chat_app
+        negative = [button for button in app.button if button.label.startswith("👎")]
+>       assert len(negative) == 1, "The answer needs a visible negative-feedback action."
+E       AssertionError: The answer needs a visible negative-feedback action.
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_my_regressions.py:62: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+2026-12-04 16:06:38.377 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-04 16:06:38.381 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_______ test_incomplete_success_response_becomes_recoverable_chat_error ________
+
+    def test_incomplete_success_response_becomes_recoverable_chat_error():
+        transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"intent": "rule"}))
+        client = AssistantClient(transport=transport)
+        try:
+>           result = client.ask(QUESTION, "fake-session")
+
+tests/test_my_regressions.py:73:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ui.api_client.AssistantClient object at 0x10a691ad0>
+message = 'Where can I replace my student card?', session_id = 'fake-session'
+
+    def ask(self, message: str, session_id: str) -> ChatResult:
+        try:
+            r = self._http.post("/v1/chat", json={"message": message, "session_id": session_id})
+        except httpx.TimeoutException:
+            return ChatResult(ok=False, error="The assistant is taking too long. Please try again.")
+        except httpx.HTTPError:
+            return ChatResult(ok=False, error="Cannot reach the assistant. Is the backend running?")
+        if r.status_code == 422:
+            return ChatResult(ok=False, error="Please type a question (1–2000 characters).")
+        if r.status_code == 429:
+            return ChatResult(ok=False, error="Too many questions in a short time. Please wait a minute.")
+        if r.status_code != 200:
+            return ChatResult(ok=False, error=f"Something went wrong on our side (error {r.status_code}).")
+        d = r.json()
+>       return ChatResult(ok=True, answer=d["answer"], intent=d["intent"], sources=d.get("sources", []),
+                          path=d.get("path", ""), escalate=d.get("escalate", False),
+                          degraded=d.get("degraded", False), request_id=d["request_id"])
+E       KeyError: 'answer'
+
+ui/api_client.py:41: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_my_regressions.py::test_failed_positive_feedback_keeps_action_available_for_retry
+FAILED tests/test_my_regressions.py::test_negative_feedback_button_submits_the_matching_request_id
+FAILED tests/test_my_regressions.py::test_incomplete_success_response_becomes_recoverable_chat_error
+3 failed in 0.27s
