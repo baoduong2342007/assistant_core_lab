@@ -32,7 +32,7 @@
 
 ### H1 & H2
 - **H1 (`route()` in `src/assistant_core/router.py`):** Audited in [tests/test_lab8_minh_h1.py](../../../tests/test_lab8_minh_h1.py) and [h1_ai_function_audit.md](h1_ai_function_audit.md) across empty/whitespace, `"0"`, >50k-char input, Vietnamese input, wrong types (`None`, `0`, `123`, `list`, `dict`), substring false positives, and `"student ID card"` paraphrase (`9 failed, 6 passed` → `15 passed`).
-- **H2:** Drafted two-sentence reflection in [reading.md](reading.md) (pending Minh's personal review).
+- **H2:** Two-sentence reflection in [reading.md](reading.md) — read and confirmed by Minh (`luongnhatinh`).
 
 ### CI Audit Across Python Versions
 - Updated [.github/workflows/ci.yml](../../../.github/workflows/ci.yml) to include `redteam/` in conflict-marker scan, `practice/test_grades_utils.py` in pytest, and `python redteam/run_redteam.py`.
@@ -55,4 +55,4 @@
 
 - **Part F live partner-team red-team exchange:** Waiting for the scheduled lab session (coordinated by Bảo `simble2k`, catalogued by Quyền `pqquyenn`).
 - **Peer reviews:** Bảo's review of `lab08/luongnhatinh`, and Minh's review of Quyền's `lab08/pqquyenn`.
-- **Personal confirmation & submission:** Minh's independent review of [reading.md](reading.md) (H2), branch push / PR opening, and LMS submission.
+- **Submission:** LMS submission (after Part F live exchange and peer review).
