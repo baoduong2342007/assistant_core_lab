@@ -321,4 +321,4 @@ Hàm được rà là `parse_credits` trong `src/assistant_core/tools.py`. Dòng
 
 Mốc gốc đạt 4/5. Đầu vào số nguyên gây `TypeError` từ regex, nên Codex thêm kiểm kiểu ở đầu hàm và chuyển tình huống này thành `InvalidRequest` với thông báo rõ. Sau sửa đạt 5/5. Parser giữ giá trị số nguyên gồm số 0 và số rất lớn, còn hàm tính học phí kiểm tra giới hạn tín chỉ. Test ở `tests/test_lab8_huy_h1.py`.
 
-Codex hỗ trợ viết mã, chạy test, soạn báo cáo và dự thảo hai câu H2 của Huy. Huy cần tự đọc và xác nhận nội dung H2 cá nhân trước khi nộp LMS.
+Codex hỗ trợ viết mã, chạy test, soạn báo cáo và dự thảo hai câu H2 của Huy. Huy đã duyệt nội dung hai câu H2 ngày 04/12/2026.

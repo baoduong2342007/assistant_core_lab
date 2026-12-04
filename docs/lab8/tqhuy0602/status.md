@@ -17,7 +17,7 @@ Nhánh cá nhân `lab08/tqhuy0602`, bắt đầu từ `4a5958bd74b5d769ee98eb863
 | D · G1 | Guard chạy trước routing. [Bộ chính thức 12/12](official-check.md) với TestClient, stub và SQLite của bộ học liệu. G1 trên nhánh cá nhân là phần đối chiếu cho Bảo, người phụ trách tích hợp guard. |
 | E · Hồi quy | [Ba test](../../../tests/test_my_regressions.py) đều [thất bại trên starter Lab 07](part-e-red.txt) và [qua trên bản nhóm](part-e-green.txt). Nguồn quan sát là kiểm tra kỹ thuật Lab 07 của Huy. Phiếu thử với người ngoài nhóm đang chờ thực hiện. |
 | H1 · Rà hàm AI | [5/5](../../../tests/test_lab8_huy_h1.py), có sửa lỗi sai kiểu và [ghi AI-use log](../../ai-use-log.md). |
-| H2 · Đọc và phản hồi | [Bản dự thảo đúng hai câu](reading.md), chờ Huy tự đọc và xác nhận. |
+| H2 · Đọc và phản hồi | Huy đã duyệt [phần trả lời đúng hai câu](reading.md) ngày 04/12/2026. |
 | Gate local | [609 pytest qua](pytest.txt) trên Python 3.11.16, macOS arm64. Practice tất cả 25 qua. Ruff lint, format và BLE qua. Pytest còn một cảnh báo từ Starlette/AnyIO đã có ở mốc gốc. |
 
 ## Nguồn và tái lập
