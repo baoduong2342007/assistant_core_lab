@@ -1,8 +1,20 @@
 # AI Use Disclosure Log
 
-## 2026-12-04 — Quyền (`pqquyenn`), merge `main@286b0f4` & update Lab 08 failure catalogue
+## 2026-12-04 — Quyền (`pqquyenn`), merge `main@bbbce1f` & update Lab 08 failure catalogue
 
-At Quyền's request, Antigravity AI synchronized branch `lab08/pqquyenn` with `origin/main@286b0f4` (containing Huy's merged PR #65), resolved overlapping file conflicts while retaining both Huy's and Quyền's security/regression tests and fixes (`guard.py`, `service.py`, `rag/answerer.py`, `practice/grades_utils.py`, `practice/test_grades_utils.py`, `tests/test_security.py`, `tests/test_my_regressions.py`), verified Huy's synthetic local defense checks (`D1`–`D7`, `C1`–`C2`), updated `docs/lab8/pqquyenn/failure_catalogue.md` and `redteam_exchange.md` (consolidating all 12 merged/verified findings plus open-PR items from PR #64 and PR #66 while keeping live partner exchange and Bảo's pending work clearly marked `PENDING`), and re-verified the full suite (`638 passed`, `7/7` warm-up, `12/12` red-team, `20/20` & `45/45` eval, `15/15` SQL, Ruff lint/format/BLE).
+At Quyền's request, Antigravity AI synchronized branch `lab08/pqquyenn` with `origin/main@bbbce1f` (containing Huy's merged PR #65 and Minh's merged PR #64), resolved overlapping file conflicts while retaining all merged security/regression fixes and tests (`guard.py`, `service.py`, `rag/answerer.py`, `router.py`, `practice/grades_utils.py`, `practice/test_grades_utils.py`, `tests/test_security.py`, `tests/test_my_regressions.py`), verified Huy's synthetic local defense checks (`D1`–`D7`, `C1`–`C2`), updated `docs/lab8/pqquyenn/failure_catalogue.md` and `redteam_exchange.md` (consolidating all 14 merged/verified findings plus open-PR items from PR #66 while keeping live partner exchange and Bảo's pending work clearly marked `PENDING`), and ran the full local verification suite before opening the GitHub Draft PR.
+
+## 2026-12-04 — Minh (`luongnhatinh`), Lab 08 warm-up, debugger guide, G1, regressions, H1 audit (`route`), & CI
+
+At Minh's request, Antigravity AI read `PLAN_TUAN8.md` and the Lab 08 materials pinned at
+`CSC10014-at-fit-hcmus/public_materials@397639e11ac3bb47516d5de8211ccbfb3955794a` on top of
+team `main@4a5958b`, and prepared branch `lab08/luongnhatinh` with:
+- Warm-up regression tests and fixes for `BUG-1..BUG-3` in `practice/grades_utils.py` and `practice/test_grades_utils.py` (`3 failed, 4 passed` -> `7 passed` from both root and `practice/`), plus `pdb` / `pytest --pdb` breakpoint guide (`docs/lab8/luongnhatinh/debugger_guide.md`) and integration handoff (`docs/lab8/luongnhatinh/warmup_ci_handoff.md`).
+- Guardrails `G1` in `src/assistant_core/guard.py` and `src/assistant_core/service.py`, plus `settings` fixture alias in `tests/conftest.py` (`redteam/run_redteam.py` `10/12` -> `12/12`; `tests/test_security.py` `13 passed`).
+- Regression tests in `tests/test_my_regressions.py` covering Minh's Week 7 observations: Week 7 UI Vietnamese escalation & `New chat` fix (verified RED on `efde1b0` -> GREEN on `4a5958b`), Week 7 E1 `"student ID card ... fee"` routing bug in `src/assistant_core/router.py`, Week 7 E5 `"campus Wi-Fi password"` false match in `src/assistant_core/rag/answerer.py`, and `"coffee"`/`"feedback"` substring misrouting + `R03` injection refusal.
+- **H1 AI-function audit (`route()` in `src/assistant_core/router.py`, originally AI-scaffolded on 2026-10-24):** Added 6 tests (10 cases) in `tests/test_lab8_minh_h1.py` covering empty/whitespace, `"0"`, >50k-char large input, Vietnamese text, wrong types (`None`, `0`, `123`, `list`, `dict`), substring false positives (`"coffee"`, `"feedback"`), and `"student ID card"` paraphrase. Updated `router.py` to raise `TypeError` on non-string input, match `\bstudent(?:\s+id)?\s+card\b`, and match `\b(?:fees?|tuitions?)\b` with word boundaries. Details: [h1_ai_function_audit.md](lab8/luongnhatinh/h1_ai_function_audit.md).
+- Updated `.github/workflows/ci.yml` with `redteam/` conflict check, `practice/test_grades_utils.py`, and `python redteam/run_redteam.py`, and drafted H2 reflection in `docs/lab8/luongnhatinh/reading.md` (subsequently read and confirmed by Minh on 2026-12-04).
+- Opened Draft PR #64 (`lab08/luongnhatinh` -> `main`; initial CI green 4/4 on Python `3.10` & `3.12`). Live Part F partner-team red-team exchange, Bảo's peer review, Minh's review of Quyền's PR, and LMS submission remain PENDING and are not claimed.
 
 ## 2026-12-02 — Quyền (`pqquyenn`), Lab 08 warm-up, G1, regression & H1 audit (`Handbook.search`)
 
