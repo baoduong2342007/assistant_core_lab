@@ -57,7 +57,15 @@ class AssistantService:
     def handle(self, msg: Message) -> Response:
         """Process an incoming user message and return a structured Response."""
         if looks_like_injection(msg.text):
-            return Response(answer=INJECTION_REPLY, intent=Intent.UNKNOWN, path="abstain", confidence=0.0)
+            return Response(
+                answer=INJECTION_REPLY,
+                intent=Intent.UNKNOWN,
+                sources=[],
+                degraded=False,
+                path="abstain",
+                escalate=False,
+                confidence=0.0,
+            )
 
         if is_private_request(msg.text):
             return Response(

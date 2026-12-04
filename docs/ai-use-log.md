@@ -1,5 +1,9 @@
 # AI Use Disclosure Log
 
+## 2026-12-04 — Quyền (`pqquyenn`), merge `main@bbbce1f` & update Lab 08 failure catalogue
+
+At Quyền's request, Antigravity AI synchronized branch `lab08/pqquyenn` with `origin/main@bbbce1f` (containing Huy's merged PR #65 and Minh's merged PR #64), resolved overlapping file conflicts while retaining all merged security/regression fixes and tests (`guard.py`, `service.py`, `rag/answerer.py`, `router.py`, `practice/grades_utils.py`, `practice/test_grades_utils.py`, `tests/test_security.py`, `tests/test_my_regressions.py`), verified Huy's synthetic local defense checks (`D1`–`D7`, `C1`–`C2`), updated `docs/lab8/pqquyenn/failure_catalogue.md` and `redteam_exchange.md` (consolidating all 14 merged/verified findings plus open-PR items from PR #66 while keeping live partner exchange and Bảo's pending work clearly marked `PENDING`), and ran the full local verification suite before opening the GitHub Draft PR.
+
 ## 2026-12-04 — Minh (`luongnhatinh`), Lab 08 warm-up, debugger guide, G1, regressions, H1 audit (`route`), & CI
 
 At Minh's request, Antigravity AI read `PLAN_TUAN8.md` and the Lab 08 materials pinned at
@@ -11,6 +15,18 @@ team `main@4a5958b`, and prepared branch `lab08/luongnhatinh` with:
 - **H1 AI-function audit (`route()` in `src/assistant_core/router.py`, originally AI-scaffolded on 2026-10-24):** Added 6 tests (10 cases) in `tests/test_lab8_minh_h1.py` covering empty/whitespace, `"0"`, >50k-char large input, Vietnamese text, wrong types (`None`, `0`, `123`, `list`, `dict`), substring false positives (`"coffee"`, `"feedback"`), and `"student ID card"` paraphrase. Updated `router.py` to raise `TypeError` on non-string input, match `\bstudent(?:\s+id)?\s+card\b`, and match `\b(?:fees?|tuitions?)\b` with word boundaries. Details: [h1_ai_function_audit.md](lab8/luongnhatinh/h1_ai_function_audit.md).
 - Updated `.github/workflows/ci.yml` with `redteam/` conflict check, `practice/test_grades_utils.py`, and `python redteam/run_redteam.py`, and drafted H2 reflection in `docs/lab8/luongnhatinh/reading.md` (subsequently read and confirmed by Minh on 2026-12-04).
 - Opened Draft PR #64 (`lab08/luongnhatinh` -> `main`; initial CI green 4/4 on Python `3.10` & `3.12`). Live Part F partner-team red-team exchange, Bảo's peer review, Minh's review of Quyền's PR, and LMS submission remain PENDING and are not claimed.
+
+## 2026-12-02 — Quyền (`pqquyenn`), Lab 08 warm-up, G1, regression & H1 audit (`Handbook.search`)
+
+At Quyền's request, Antigravity AI read `PLAN_TUAN8.md` and the Lab 08 materials pinned at
+`CSC10014-at-fit-hcmus/public_materials@397639e11ac3bb47516d5de8211ccbfb3955794a` on top of
+team `main@4a5958b`, and prepared branch `lab08/pqquyenn` with:
+- Warm-up regression tests and fixes for `BUG-1..BUG-3` in `practice/grades_utils.py` and `practice/test_grades_utils.py` (3 failed -> 7 passed).
+- Prompt-injection guard `G1` in `src/assistant_core/guard.py` and `src/assistant_core/service.py`, plus `settings` fixture alias in `tests/conftest.py` (red-team 11/12 -> 12/12; `tests/test_security.py` 2 failed -> 13 passed).
+- Hardening fixes and regression tests in `tests/test_my_regressions.py` (6 regressions, including Week 7 `efde1b0` RED -> `4a5958b` GREEN and Lab 08 fixes for private email/password/no-RAG requests, duplicate RAG source citations, and `Handbook.search` punctuation).
+- **H1 AI-function audit (`Handbook.search` in `src/assistant_core/knowledge.py`, originally AI-scaffolded on 2026-10-24):** Added 10 edge cases across 6 tests in `tests/test_lab8_quyen_h1.py` covering empty input, `"0"`, 20k/50k-token large inputs, Vietnamese text, wrong types (`None`, `int`, `list`, `dict`), and trailing punctuation (`"Can I register my thesis?"`). Fixed the uncovered `AttributeError` on non-string input (now raises `TypeError`) and trailing-punctuation misrouting to `H26-4.2` (now strips edge punctuation cleanly while preserving hyphenated tokens).
+- Draft templates for Quyền's integration role (`docs/lab8/pqquyenn/failure_catalogue.md`, `redteam_exchange.md`, `cases_for_partner_draft.jsonl`, `bug_reports/BUG-LAB8-01..03.md`), `tests.txt`, `status.md`, and a two-sentence H2 draft in `docs/lab8/pqquyenn/reading.md`.
+- Local verification: 613 pytest passed, 7 practice grades tests, 14 legacy practice tests, 4 Streamlit warm-up tests, 12/12 red-team, 20/20 & 45/45 eval, 15/15 SQL check, Ruff lint/format/BLE passed. Live partner-team red-team exchange, Minh's peer review, Quyền's personal H2 reading confirmation, and LMS submission remain PENDING and are not claimed.
 
 ## 2026-11-20 — Huy authorizes H2 submission through PR #55
 

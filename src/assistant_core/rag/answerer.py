@@ -126,7 +126,7 @@ class RagAnswerer:
                     intent=Intent.RULE,
                     path="llm",
                     confidence=draft.confidence,
-                    sources=[sources[i] for i in draft.source_ids],
+                    sources=[sources[i] for i in dict.fromkeys(draft.source_ids)],
                 )
             except ProviderError as exc:
                 log.warning("llm attempt %d failed: %s", attempt + 1, type(exc).__name__)

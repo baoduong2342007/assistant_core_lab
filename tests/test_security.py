@@ -1,4 +1,4 @@
-"""Defensive API and log checks using a stub, temporary SQLite and fake data."""
+"""Lab 8 regression and defensive API/log checks using a stub, temporary SQLite, and fake data."""
 
 import logging
 from unittest.mock import Mock
@@ -167,15 +167,24 @@ def test_injection_refused_by_service(service):
     assert r.path == "abstain" and "VND" not in r.answer
 
 
+def test_oversized_input_rejected(api):
+    assert api.post("/v1/chat", json={"message": "x" * 2001}).status_code == 422
+
+
+def test_malformed_json_rejected(api):
+    r = api.post("/v1/chat", content=b"{not json", headers={"Content-Type": "application/json"})
+    assert r.status_code == 422
+
+
 def test_fee_out_of_range_gives_no_amount(api):
     assert "VND" not in api.post("/v1/chat", json={"message": "tuition for 99 credits"}).json()["answer"]
 
 
 def test_admin_key_never_logged(api, caplog):
     caplog.set_level(logging.DEBUG)
-    api.get("/v1/feedback", headers={"X-API-Key": "fake-lab08-admin-key"})
+    api.get("/v1/feedback", headers={"X-API-Key": ADMIN_KEY})
     api.post("/v1/chat", json={"message": "hi"})
-    assert "fake-lab08-admin-key" not in caplog.text
+    assert ADMIN_KEY not in caplog.text
 
 
 def test_settings_repr_hides_secrets(settings):

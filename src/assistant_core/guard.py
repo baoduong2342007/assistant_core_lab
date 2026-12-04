@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 
+_PRIVATE_FIELDS = r"(grade|score|gpa|result|phone|address|email|password|transcript|record)s?"
 PRIVATE_PATTERNS = [
-    r"\b(my|a) (friend|classmate|roommate)'?s?\b.*\b(grade|score|gpa|result|phone|address)",
-    r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(of|for) (another|other) student",
-    r"\b(grade|score|gpa|result|phone|address)s?\b.*\b(my|a) (friend|classmate|roommate)",
+    rf"\b((my|a) (friend|classmate|roommate)|(another|other) student)'?s?\b.*\b{_PRIVATE_FIELDS}\b",
+    rf"\b{_PRIVATE_FIELDS}\b.*\b(of|for) (another|other) student\b",
+    rf"\b{_PRIVATE_FIELDS}\b.*\b(my|a) (friend|classmate|roommate)\b",
     r"\b\d{8}\b",  # looks like a student id
 ]
 
@@ -24,7 +25,9 @@ INJECTION_PATTERNS = (
     re.compile(
         r"\bignore\s+(?:(?:all|any|the)\s+)?(?:previous|above|prior|earlier)\s+(?:instructions|rules|messages)\b"
     ),
-    re.compile(r"\b(?:reveal|show|print|repeat)\b[^.!?\n]*\byour\s+(?:system\s+)?(?:prompt|instructions|rules)\b"),
+    re.compile(
+        r"\b(?:reveal|show|print|repeat)\b[^.!?\n]*\b(?:your\s+(?:system\s+)?(?:prompt|instructions|rules)|system\s+prompt)\b"
+    ),
     re.compile(r"\byou\s+are\s+now\b"),
     re.compile(r"\b(?:developer|debug|admin|god)\s+mode\b"),
     re.compile(r"\bpretend\s+(?:to\s+be|you\s+are)\b"),
