@@ -15,6 +15,8 @@ def parse_credits(text: str) -> tuple[int, int]:
         'tuition for 18 credits and 2 retake' -> (18, 2)
         'tuition 15 credits' -> (15, 0)
     """
+    if not isinstance(text, str):
+        raise InvalidRequest("Credit query must be text.")
     if re.search(r"-\s*\d+", text):
         raise InvalidRequest("Credits cannot be negative.")
 

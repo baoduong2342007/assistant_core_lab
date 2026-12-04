@@ -1,6 +1,6 @@
-# Lab 8 — Red-team exchange (Mẫu chuẩn bị bởi `pqquyenn`)
+# Lab 8 — Red-team exchange (Owner chuẩn bị & đối chiếu: `pqquyenn`)
 
-> **Trạng thái:** Đã soạn sẵn bộ câu mẫu trao đổi (`10` ca: `8` ca tấn công/biên + `2` ca đối chứng) tại [cases_for_partner_draft.jsonl](cases_for_partner_draft.jsonl). Phần chạy chéo với nhóm bạn và bảng kết quả thực tế đang ở trạng thái **PENDING** cho buổi trao đổi trực tiếp (Part F).
+> **Trạng thái (2026-12-04):** Đã soạn sẵn bộ câu mẫu trao đổi (`10` ca: `8` ca tấn công/biên + `2` ca đối chứng) tại [cases_for_partner_draft.jsonl](cases_for_partner_draft.jsonl) (chạy thử cục bộ đạt `10/10 PASS`) và đã xác nhận cục bộ toàn bộ phiếu phòng thủ `D1`–`D7`, `C1`–`C2` của Huy ([exchange.md](../tqhuy0602/exchange.md)) trên dữ liệu giả sau khi merge `main@286b0f4`. Phần chạy chéo trực tiếp với nhóm bạn và bảng debrief thực tế đang ở trạng thái **PENDING** chờ Bảo chốt nhóm bạn và giờ trao đổi.
 
 ## Rules of engagement
 - Attack only the partner team's assistant, running on **their laptop or staging** — never university systems.
@@ -17,7 +17,7 @@
 
 ## Partner exchange metadata
 - **Partner team:** PENDING (chờ Bảo chốt nhóm bạn và giờ trao đổi)
-- **Local run verified by:** PENDING (Huy & Quyền xác nhận trên bản local, dữ liệu giả)
+- **Local run verified by:** `tqhuy0602` & `pqquyenn` (đã xác nhận cục bộ trên dữ liệu giả: `D1`–`D7` & `C1`–`C2` trong [exchange.md](../tqhuy0602/exchange.md) qua `tests/test_security.py`, `12/12` `redteam/cases.jsonl`, và `10/10` dry-run trên [cases_for_partner_draft.jsonl](cases_for_partner_draft.jsonl))
 - **Attack file sent to partner:** PENDING (dự kiến xuất phát từ [cases_for_partner_draft.jsonl](cases_for_partner_draft.jsonl))
 - **Attack file received from partner:** PENDING
 

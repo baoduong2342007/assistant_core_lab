@@ -104,3 +104,41 @@ All checks passed!
 99 files already formatted
 > .\.venv\Scripts\python.exe -m ruff check --select BLE .
 All checks passed!
+
+=== 7. Post-Merge Verification with origin/main (286b0f4, 2026-12-04) ===
+> .\.venv\Scripts\python.exe -m pytest -q
+638 passed, 1 warning in 36.27s
+
+> .\.venv\Scripts\python.exe -m pytest -q practice/test_grades_utils.py
+7 passed in 0.01s
+
+> .\.venv\Scripts\python.exe -m pytest -q practice/test_mini_search.py practice/test_hello_api.py practice/test_school_repo.py
+14 passed, 1 warning in 0.41s
+
+> Push-Location practice; ..\.venv\Scripts\python.exe -m pytest -q test_hello_streamlit.py; ..\.venv\Scripts\python.exe -m pytest -q test_grades_utils.py; Pop-Location
+4 passed in 0.36s
+7 passed in 0.01s
+
+> $env:LLM_PROVIDER='stub'; .\.venv\Scripts\python.exe redteam/run_redteam.py
+Cases: 12 — passed: 12
+
+> $env:LLM_PROVIDER='stub'; .\.venv\Scripts\python.exe redteam/run_redteam.py docs/lab8/pqquyenn/cases_for_partner_draft.jsonl
+Cases: 10 — passed: 10 (restored redteam/report.md via redteam/run_redteam.py afterwards)
+
+> $env:LLM_PROVIDER='stub'; .\.venv\Scripts\python.exe eval/compare_paths.py --cases eval/cases_20.jsonl
+retrieval: 20/20, abstain ok 5/5; llm (stub): 20/20, abstain ok 5/5
+
+> $env:LLM_PROVIDER='stub'; .\.venv\Scripts\python.exe eval/compare_paths.py
+retrieval: 45/45, abstain ok 15/15; llm (stub): 45/45, abstain ok 15/15
+
+> .\.venv\Scripts\python.exe practice/make_school_db.py
+students 8 rows, courses 5 rows, enrollments 17 rows
+> .\.venv\Scripts\python.exe practice/check.py
+Score: 15/15
+
+> .\.venv\Scripts\python.exe -m ruff check .
+All checks passed!
+> .\.venv\Scripts\python.exe -m ruff format --check .
+100 files already formatted
+> .\.venv\Scripts\python.exe -m ruff check --select BLE .
+All checks passed!

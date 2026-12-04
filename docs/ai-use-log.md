@@ -1,5 +1,9 @@
 # AI Use Disclosure Log
 
+## 2026-12-04 — Quyền (`pqquyenn`), merge `main@286b0f4` & update Lab 08 failure catalogue
+
+At Quyền's request, Antigravity AI synchronized branch `lab08/pqquyenn` with `origin/main@286b0f4` (containing Huy's merged PR #65), resolved overlapping file conflicts while retaining both Huy's and Quyền's security/regression tests and fixes (`guard.py`, `service.py`, `rag/answerer.py`, `practice/grades_utils.py`, `practice/test_grades_utils.py`, `tests/test_security.py`, `tests/test_my_regressions.py`), verified Huy's synthetic local defense checks (`D1`–`D7`, `C1`–`C2`), updated `docs/lab8/pqquyenn/failure_catalogue.md` and `redteam_exchange.md` (consolidating all 12 merged/verified findings plus open-PR items from PR #64 and PR #66 while keeping live partner exchange and Bảo's pending work clearly marked `PENDING`), and re-verified the full suite (`638 passed`, `7/7` warm-up, `12/12` red-team, `20/20` & `45/45` eval, `15/15` SQL, Ruff lint/format/BLE).
+
 ## 2026-12-02 — Quyền (`pqquyenn`), Lab 08 warm-up, G1, regression & H1 audit (`Handbook.search`)
 
 At Quyền's request, Antigravity AI read `PLAN_TUAN8.md` and the Lab 08 materials pinned at
@@ -326,3 +330,11 @@ Codex collected the five personal PR snapshots, adapted New chat from Minh and Q
 Code owner: **Phạm Quốc Bảo (`simble2k`)**. Following Hà's live usability test session on `http://localhost:8501`, Antigravity AI assisted with:
 - Diagnosing why mixed English–Vietnamese/shorthand queries (e.g. `"118 credits có đăng kí làm khóa luận được kh"`) abstained while `"tui mất studnet card thì làm lại ở đâu"` matched `S26#3`, and implementing the UI fix (`c655f34`) in `ui/logic.py`, `ui/app.py`, and `tests/test_lab7_bao_h1.py` (English-only input placeholder, rephrase guidance on mixed/shorthand escalations, and one-click `"💡 Try in English: ..."` buttons).
 - Capturing matched `1280x800` before/after screenshots, completing `docs/lab7/simble2k/user_test_observations.md`, and updating the 2-sentence PAIR note in `docs/lab7/simble2k/reading.md`.
+
+## 2026-12-04 — Huy (`tqhuy0602`) Lab 08 H1
+
+Hàm được rà là `parse_credits` trong `src/assistant_core/tools.py`. Dòng ghi ngày 24/10 về Deterministic Tools & CI Workflow ghi nhận Antigravity AI hỗ trợ regex trích tín chỉ. Codex dùng năm test mới cho truy vấn rỗng, số 0, số nguyên 80 chữ số, truy vấn tiếng Việt và đầu vào sai kiểu.
+
+Mốc gốc đạt 4/5. Đầu vào số nguyên gây `TypeError` từ regex, nên Codex thêm kiểm kiểu ở đầu hàm và chuyển tình huống này thành `InvalidRequest` với thông báo rõ. Sau sửa đạt 5/5. Parser giữ giá trị số nguyên gồm số 0 và số rất lớn, còn hàm tính học phí kiểm tra giới hạn tín chỉ. Test ở `tests/test_lab8_huy_h1.py`.
+
+Codex hỗ trợ viết mã, chạy test, soạn báo cáo và dự thảo hai câu H2 của Huy. Huy đã duyệt nội dung hai câu H2 ngày 04/12/2026.
