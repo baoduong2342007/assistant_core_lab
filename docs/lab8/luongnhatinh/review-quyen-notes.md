@@ -1,8 +1,13 @@
-# Draft Peer Review Notes for Quyền (`origin/lab08/pqquyenn`)
+# Peer Review Notes for Quyền (`origin/lab08/pqquyenn`)
 
-> **Status:** Draft notes prepared for Minh (`luongnhatinh`, assigned reviewer of `pqquyenn` in `PLAN_TUAN8.md`) — Minh should inspect the PR on GitHub and submit his own review/approval.
+> **Status:** Verified locally against `origin/lab08/pqquyenn@fb0fd19` by Minh (`luongnhatinh`, assigned reviewer of `pqquyenn` in `PLAN_TUAN8.md`). No open GitHub PR exists for `lab08/pqquyenn` yet; once Quyền opens the PR, post this review / submit GitHub approval on the PR.
 
 - **Commit reviewed:** `fb0fd19` (`origin/lab08/pqquyenn`, branched from `main@4a5958b`).
+- **Independent local verification on `fb0fd19` (isolated worktree):**
+  - `ruff check .` → `All checks passed!`
+  - `ruff format --check .` → `99 files already formatted`
+  - `pytest -q practice/test_grades_utils.py tests/test_security.py tests/test_my_regressions.py tests/test_lab8_quyen_h1.py` → **`36 passed`**
+  - `LLM_PROVIDER=stub python redteam/run_redteam.py` → **`12/12 PASS`**
 - **What looks solid:**
   1. `practice/grades_utils.py` and `practice/test_grades_utils.py` fix all 3 seeded bugs (`BUG-1..3`) with 7 tests passing cleanly.
   2. `G1` in `src/assistant_core/guard.py` and `src/assistant_core/service.py` covers `R01..R03` and `test_security.py` without breaking normal queries, and `is_private_request()` is tightened to handle `email`/`password`/`transcript`/`record` even when `rag is None`.
