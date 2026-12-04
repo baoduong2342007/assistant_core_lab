@@ -1,4 +1,4 @@
-"""Lab 8 Part E: regression tests from observed Week 7 and Lab 8 failures (Quyền, Huy, and Minh)."""
+"""Lab 8 Part E: regression tests from observed Week 7 and Lab 8 failures (Quyền, Huy, Minh, and Bảo)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from assistant_core.rag.index import make_index
 from assistant_core.router import route
 from assistant_core.service import build_service
 from ui.api_client import AssistantClient, ChatResult
-from ui.logic import escalation_note, suggest_english_queries, validate_input
+from ui.logic import CHAT_PLACEHOLDER, escalation_note, has_mixed_or_shorthand, suggest_english_queries, validate_input
 
 APP = Path(__file__).resolve().parents[1] / "ui" / "app.py"
 KB = Path(__file__).resolve().parents[1] / "data" / "kb"
@@ -294,3 +294,93 @@ def test_incomplete_success_response_becomes_recoverable_chat_error():
         client._http.close()
     assert not result.ok
     assert "try again" in result.error.lower()
+
+
+def test_bao_obs1_mixed_thesis_query_warns_placeholder_and_guides_english():
+    """Week 7 Bảo obs #1 (Hà): placeholder warns against Vietnamese/shorthand and escalation guides English."""
+    query = "118 credits có đăng kí làm khóa luận được kh"
+    assert "english" in CHAT_PLACEHOLDER.lower()
+    assert "vietnamese" in CHAT_PLACEHOLDER.lower()
+    assert has_mixed_or_shorthand(query) is True
+    note = escalation_note(query, ChatResult(ok=True, escalate=True))
+    assert note is not None
+    assert "full English keywords" in note
+    assert "Training Office, room I.101" in note
+    assert suggest_english_queries(query) == ["Can I register my thesis with 118 credits?"]
+
+
+def test_bao_obs2_mixed_card_typo_resolves_s26_3_and_explains_indexing(settings):
+    """Week 7 Bảo obs #2 (Hà): mixed card typo still resolves S26#3 while UI explains English keyword indexing."""
+    query = "tui mất studnet card thì làm lại ở đâu"
+    rag_service = build_service(settings)
+    try:
+        resp = rag_service.handle(Message(text=query))
+    finally:
+        rag_service.close()
+    assert resp.intent is Intent.RULE
+    assert any(source.id == "S26#3" for source in resp.sources)
+    assert "I.102" in resp.answer
+
+    assert has_mixed_or_shorthand(query) is True
+    assert suggest_english_queries(query) == ["I lost my student card"]
+    note = escalation_note(query, ChatResult(ok=True, escalate=True))
+    assert note is not None and "full English keywords" in note
+
+
+def test_bao_obs3_one_click_english_suggestion_recovers_and_enables_feedback(monkeypatch):
+    """Week 7 Bảo obs #3 (Hà): mixed-language escalation offers one-click English retry and saves feedback."""
+    chat_requests: list[dict] = []
+    feedback_requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/health":
+            return httpx.Response(200)
+        if request.url.path == "/v1/feedback":
+            feedback_requests.append(json.loads(request.content))
+            return httpx.Response(201)
+        body = json.loads(request.content)
+        chat_requests.append(body)
+        if "khóa luận" in body["message"]:
+            return httpx.Response(
+                200,
+                json={
+                    "answer": "I'm not confident I can answer that from the official documents.",
+                    "intent": "unknown",
+                    "sources": [],
+                    "degraded": False,
+                    "escalate": True,
+                    "path": "abstain",
+                    "request_id": "req-bao-obs3-vi",
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "answer": "According to 5.3 Thesis registration: at least 120 credits and GPA 2.0.",
+                "intent": "rule",
+                "sources": [{"id": "H26#5.3", "title": "5.3 Thesis registration"}],
+                "degraded": False,
+                "escalate": False,
+                "path": "rag",
+                "request_id": "req-bao-obs3-en",
+            },
+        )
+
+    monkeypatch.setattr(
+        "ui.api_client.AssistantClient",
+        lambda *args: AssistantClient(*args, transport=httpx.MockTransport(handler)),
+    )
+    app = AppTest.from_file(str(APP)).run()
+    app.chat_input[0].set_value("118 credits có đăng kí làm khóa luận được kh").run()
+
+    suggest_btn = app.button(key="suggest-req-bao-obs3-vi-0")
+    assert "Can I register my thesis with 118 credits?" in suggest_btn.label
+
+    suggest_btn.click().run()
+    assert chat_requests[-1]["message"] == "Can I register my thesis with 118 credits?"
+    assert any("H26#5.3" in caption.value for caption in app.caption)
+
+    app.button(key="up-req-bao-obs3-en").click().run()
+    assert [(item["request_id"], item["rating"]) for item in feedback_requests] == [("req-bao-obs3-en", 1)]
+    assert "req-bao-obs3-en" in app.session_state.rated
+    assert not app.exception

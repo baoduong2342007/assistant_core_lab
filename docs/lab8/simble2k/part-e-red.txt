@@ -1,0 +1,52 @@
+﻿FFF                                                                      [100%]
+================================== FAILURES ===================================
+____ test_bao_obs1_mixed_thesis_query_warns_placeholder_and_guides_english ____
+
+    def test_bao_obs1_mixed_thesis_query_warns_placeholder_and_guides_english():
+>       assert "english" in logic.CHAT_PLACEHOLDER.lower()
+E       AttributeError: module 'ui.logic' has no attribute 'CHAT_PLACEHOLDER'
+
+tests\test_bao_red_check.py:11: AttributeError
+_____ test_bao_obs2_mixed_card_typo_resolves_s26_3_and_explains_indexing ______
+
+    def test_bao_obs2_mixed_card_typo_resolves_s26_3_and_explains_indexing():
+>       note = logic.escalation_note("tui mất studnet card thì làm lại ở đâu", ChatResult(ok=True, escalate=True))
+E       AttributeError: module 'ui.logic' has no attribute 'escalation_note'
+
+tests\test_bao_red_check.py:16: AttributeError
+__ test_bao_obs3_one_click_english_suggestion_recovers_and_enables_feedback ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022C682F8E00>
+
+    def test_bao_obs3_one_click_english_suggestion_recovers_and_enables_feedback(monkeypatch):
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path == "/health":
+                return httpx.Response(200)
+            return httpx.Response(200, json={"answer": "Not confident", "intent": "unknown", "sources": [], "degraded": False, "escalate": True, "path": "abstain", "request_id": "req-bao-obs3-vi"})
+        monkeypatch.setattr("ui.api_client.AssistantClient", lambda *args: AssistantClient(*args, transport=httpx.MockTransport(handler)))
+        app = AppTest.from_file(str(APP)).run()
+        app.chat_input[0].set_value("118 credits có đăng kí làm khóa luận được kh").run()
+>       assert app.button(key="suggest-req-bao-obs3-vi-0") is not None
+
+tests\test_bao_red_check.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WidgetList(_list=[Button(key='up-req-bao-obs3-vi', label='👍 Helpful'), Button(key='down-req-bao-obs3-vi', label='👎 Not...'Tuition for 18 credits and 2 retake'), Button(label='Where is the library?'), Button(label='I lost my student card')])
+key = 'suggest-req-bao-obs3-vi-0'
+
+    def __call__(self, key: str) -> W_co:
+        for e in self._list:
+            if e.key == key:
+                return e
+    
+>       raise KeyError(key)
+E       KeyError: 'suggest-req-bao-obs3-vi-0'
+
+D:\APCS\HK4\Computational Thinking\assistant_core_lab\.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:256: KeyError
+---------------------------- Captured stderr call -----------------------------
+2026-12-04 21:06:47.496 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ===========================
+FAILED tests/test_bao_red_check.py::test_bao_obs1_mixed_thesis_query_warns_placeholder_and_guides_english
+FAILED tests/test_bao_red_check.py::test_bao_obs2_mixed_card_typo_resolves_s26_3_and_explains_indexing
+FAILED tests/test_bao_red_check.py::test_bao_obs3_one_click_english_suggestion_recovers_and_enables_feedback
+3 failed in 1.00s

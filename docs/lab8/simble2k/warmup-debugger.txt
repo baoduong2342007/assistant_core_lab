@@ -1,0 +1,85 @@
+﻿> d:\apcs\hk4\computational thinking\assistant_core_lab\.venv\lib\site-packages\pytest\__main__.py(1)<module>()
+-> """The pytest entry point."""
+(Pdb) Breakpoint 1 at c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py:6
+(Pdb) Breakpoint 2 at c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py:12
+(Pdb) Breakpoint 3 at c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py:17
+(Pdb) > c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py(6)average()
+-> return round(sum(scores) / len(scores), 2)
+(Pdb) []
+(Pdb) F> c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py(12)top_n()
+-> return ranked[: n - 1]
+(Pdb) (3, ['An', 'Chi', 'Dung', 'Binh'])
+(Pdb) F> c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py(17)add_grade()
+-> book.setdefault(name, []).append(grade)
+(Pdb) ('An', 8.0, {}, 1735607167488)
+(Pdb) > c:\users\windows\.gemini\antigravity\brain\bddd3c67-8237-41ef-adde-318cd7947255\scratch\warmup_red\grades_utils.py(17)add_grade()
+-> book.setdefault(name, []).append(grade)
+(Pdb) ('Binh', 6.0, {'An': [8.0]}, 1735607167488)
+(Pdb) F
+================================== FAILURES ===================================
+___________________________ test_bug1_average_empty ___________________________
+
+    def test_bug1_average_empty():
+>       assert average([]) == 0.0
+
+test_grades_utils.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scores = []
+
+    def average(scores: list[float]) -> float:
+        """Average of the scores, rounded to 2 decimals. An empty list gives 0.0."""
+>       return round(sum(scores) / len(scores), 2)
+E       ZeroDivisionError: division by zero
+
+grades_utils.py:6: ZeroDivisionError
+__________________________ test_bug2_top_n_returns_n __________________________
+
+    def test_bug2_top_n_returns_n():
+        scores = {"An": 9, "Binh": 7, "Chi": 8, "Dung": 8}
+>       assert top_n(scores, 3) == ["An", "Chi", "Dung"]
+E       AssertionError: assert ['An', 'Chi'] == ['An', 'Chi', 'Dung']
+E         
+E         Right contains one more item: 'Dung'
+E         Use -v to get more diff
+
+test_grades_utils.py:29: AssertionError
+___________________ test_bug3_add_grade_new_book_each_time ____________________
+
+    def test_bug3_add_grade_new_book_each_time():
+        book_a = add_grade("An", 8.0)
+>       book_b = add_grade("Binh", 6.0)
+
+test_grades_utils.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+grades_utils.py:17: in add_grade
+    book.setdefault(name, []).append(grade)
+C:\Users\Windows\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\bdb.py:100: in trace_dispatch
+    return self.dispatch_line(frame)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <pdb.Pdb object at 0x0000019417527F80>
+frame = <frame at 0x000001941A2CF4C0, file 'C:\\Users\\Windows\\.gemini\\antigravity\\brain\\bddd3c67-8237-41ef-adde-318cd7947255\\scratch\\warmup_red\\grades_utils.py', line 17, code add_grade>
+
+    def dispatch_line(self, frame):
+        """Invoke user function and return trace function for line event.
+    
+        If the debugger stops on the current line, invoke
+        self.user_line(). Raise BdbQuit if self.quitting is set.
+        Return self.trace_dispatch to continue tracing in this scope.
+        """
+        if self.stop_here(frame) or self.break_here(frame):
+            self.user_line(frame)
+>           if self.quitting: raise BdbQuit
+E           bdb.BdbQuit
+
+C:\Users\Windows\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\bdb.py:125: BdbQuit
+=========================== short test summary info ===========================
+FAILED test_grades_utils.py::test_bug1_average_empty - ZeroDivisionError: div...
+FAILED test_grades_utils.py::test_bug2_top_n_returns_n - AssertionError: asse...
+FAILED test_grades_utils.py::test_bug3_add_grade_new_book_each_time - bdb.Bdb...
+3 failed, 4 deselected in 0.14s
+The program exited via sys.exit(). Exit status: 1
+> d:\apcs\hk4\computational thinking\assistant_core_lab\.venv\lib\site-packages\pytest\__main__.py(1)<module>()
+-> """The pytest entry point."""
+(Pdb) 
