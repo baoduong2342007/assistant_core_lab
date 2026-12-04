@@ -59,7 +59,7 @@ class AssistantService:
         if looks_like_injection(msg.text):
             return Response(answer=INJECTION_REPLY, intent=Intent.UNKNOWN, path="abstain", confidence=0.0)
 
-        if self.rag is not None and is_private_request(msg.text):
+        if is_private_request(msg.text):
             return Response(
                 answer=PRIVATE_REPLY,
                 intent=Intent.UNKNOWN,
