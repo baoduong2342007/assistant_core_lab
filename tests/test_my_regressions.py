@@ -1,13 +1,4 @@
-"""Lab 8 Part E: regression tests turned from Minh's Week-7 observations and Lab 08 audits.
-
-Each test targets a real failure mode:
-  1. Week 7 UI fix (verified RED on `efde1b0`, GREEN on `4a5958b`): Vietnamese query escalation
-     provides English-rephrase guidance and sidebar offers New chat reset.
-  2. Week 7 E1 observation: "student ID card ... fee" misrouted to Intent.FEE ("How many credits?").
-  3. Week 7 E5 observation: "What is the campus Wi-Fi password?" matched S26#2 instead of abstaining.
-  4. Lab 08 H1 + G1 audit: words containing "fee" ("coffee", "feedback") misrouted to Intent.FEE,
-     and prompt injection combined with fee keywords ("retake fee") is refused by G1.
-"""
+"""Lab 08 regression coverage from Minh and Huy."""
 
 from __future__ import annotations
 
@@ -15,6 +6,7 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from assistant_core.models import Intent, Message
@@ -22,8 +14,10 @@ from assistant_core.router import route
 from assistant_core.service import build_service
 from ui.api_client import AssistantClient
 
-APP = Path(__file__).resolve().parents[1] / "ui/app.py"
+APP = Path(__file__).resolve().parents[1] / "ui" / "app.py"
 OFFICE_NAMES = {"training office", "student affairs", "library", "it helpdesk"}
+REQUEST_ID = "synthetic-lab07-reply"
+QUESTION = "Where can I replace my student card?"
 
 
 def test_example_greeting_still_works(service):
@@ -115,3 +109,66 @@ def test_fee_substring_words_not_misrouted_and_injection_with_fee_refused(servic
     assert r.intent is Intent.UNKNOWN
     assert r.path == "abstain"
     assert "VND" not in r.answer
+
+
+@pytest.fixture
+def chat_app(monkeypatch):
+    feedback_requests = []
+    feedback_status = [201]
+
+    def handler(request):
+        if request.url.path == "/health":
+            return httpx.Response(200)
+        assert request.url.path == "/v1/feedback"
+        feedback_requests.append(json.loads(request.content))
+        return httpx.Response(feedback_status[0])
+
+    monkeypatch.setattr(
+        "ui.api_client.AssistantClient",
+        lambda *args: AssistantClient(*args, transport=httpx.MockTransport(handler)),
+    )
+    app = AppTest.from_file(str(APP)).run()
+    app.session_state.messages = [
+        {"role": "user", "content": QUESTION},
+        {"role": "assistant", "content": "Contact Student Affairs.", "request_id": REQUEST_ID},
+    ]
+    app.run()
+    assert not app.exception
+    return app, feedback_requests, feedback_status
+
+
+def test_failed_positive_feedback_keeps_action_available_for_retry(chat_app):
+    app, feedback_requests, status = chat_app
+    status[0] = 500
+    helpful = next(button for button in app.button if button.label.startswith("👍"))
+    helpful.click().run()
+
+    assert REQUEST_ID not in app.session_state.rated
+    assert [item["rating"] for item in feedback_requests] == [1]
+    assert any(button.label.startswith("👍") for button in app.button)
+
+    status[0] = 201
+    next(button for button in app.button if button.label.startswith("👍")).click().run()
+    assert REQUEST_ID in app.session_state.rated
+    assert [item["rating"] for item in feedback_requests] == [1, 1]
+
+
+def test_negative_feedback_button_submits_the_matching_request_id(chat_app):
+    app, feedback_requests, _ = chat_app
+    negative = [button for button in app.button if button.label.startswith("👎")]
+    assert len(negative) == 1, "The answer needs a visible negative-feedback action."
+
+    negative[0].click().run()
+
+    assert [(item["request_id"], item["rating"]) for item in feedback_requests] == [(REQUEST_ID, -1)]
+
+
+def test_incomplete_success_response_becomes_recoverable_chat_error():
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"intent": "rule"}))
+    client = AssistantClient(transport=transport)
+    try:
+        result = client.ask(QUESTION, "fake-session")
+    finally:
+        client._http.close()
+    assert not result.ok
+    assert "try again" in result.error.lower()

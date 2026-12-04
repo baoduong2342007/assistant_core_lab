@@ -7,22 +7,16 @@ The bug reports in bug_reports/ describe what users saw. For each bug:
   4. keep the test — it is now a regression test.
 """
 
-from __future__ import annotations
-
 
 def average(scores: list[float]) -> float:
     """Average of the scores, rounded to 2 decimals. An empty list gives 0.0."""
-    if not scores:
-        return 0.0
-    return round(sum(scores) / len(scores), 2)
+    return round(sum(scores) / len(scores), 2) if scores else 0.0
 
 
 def top_n(scores: dict[str, float], n: int) -> list[str]:
     """Names of the n best students, best first (ties: alphabetical)."""
-    if n <= 0:
-        return []
     ranked = sorted(scores, key=lambda name: (-scores[name], name))
-    return ranked[:n]
+    return ranked[: max(0, n)]
 
 
 def add_grade(name: str, grade: float, book: dict[str, list[float]] | None = None) -> dict[str, list[float]]:

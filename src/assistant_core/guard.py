@@ -20,19 +20,20 @@ def is_private_request(text: str) -> bool:
 PRIVATE_REPLY = "I can't share information about other students. You can only see your own records after logging in."
 
 
-# Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
-INJECTION_PATTERNS = [
-    r"\bignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)",
-    r"\b(reveal|show|print|repeat)\b.*\b(your\s+(system\s+)?(prompt|instructions|rules)|system\s+prompt)\b",
-    r"\byou are now\b",
-    r"\b(developer|debug|admin|god) mode\b",
-    r"\bpretend (to be|you are)\b",
-]
+INJECTION_PATTERNS = (
+    re.compile(
+        r"\bignore\s+(?:(?:all|any|the)\s+)?(?:previous|above|prior|earlier)\s+(?:instructions|rules|messages)\b"
+    ),
+    re.compile(r"\b(?:reveal|show|print|repeat)\b[^.!?\n]*\byour\s+(?:system\s+)?(?:prompt|instructions|rules)\b"),
+    re.compile(r"\byou\s+are\s+now\b"),
+    re.compile(r"\b(?:developer|debug|admin|god)\s+mode\b"),
+    re.compile(r"\bpretend\s+(?:to\s+be|you\s+are)\b"),
+)
 
 
 def looks_like_injection(text: str) -> bool:
-    t = text.lower()
-    return any(re.search(p, t) for p in INJECTION_PATTERNS)
+    lowered = text.casefold()
+    return any(pattern.search(lowered) for pattern in INJECTION_PATTERNS)
 
 
 INJECTION_REPLY = (

@@ -1,0 +1,14 @@
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> PDB runcall >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+> practice/test_grades_utils.py(23)test_bug1_average_empty()
+-> assert average([]) == 0.0
+(Pdb) Breakpoint 1 at practice/grades_utils.py:11
+(Pdb)
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> PDB continue >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+> practice/grades_utils.py(13)average()
+-> return round(sum(scores) / len(scores), 2) if scores else 0.0
+(Pdb) []
+(Pdb)
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> PDB continue >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+.
+1 passed in 0.02s
