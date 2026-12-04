@@ -42,6 +42,7 @@ _LIBRARY_DEVICES = (
     re.compile(r"\b(?:laptops?|notebooks?)\b", re.IGNORECASE),
     re.compile(r"\btablets?\b", re.IGNORECASE),
 )
+_WIFI = re.compile(r"\bwi-?fi\b", re.IGNORECASE)
 
 
 def _required_evidence(question: str) -> list[re.Pattern[str]]:
@@ -51,6 +52,8 @@ def _required_evidence(question: str) -> list[re.Pattern[str]]:
         required.extend(pattern for pattern in _EXAM_DEVICES if pattern.search(question))
     if _LIBRARY_LOAN.search(question):
         required.extend(pattern for pattern in _LIBRARY_DEVICES if pattern.search(question))
+    if _WIFI.search(question):
+        required.append(_WIFI)
     return required
 
 
