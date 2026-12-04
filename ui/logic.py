@@ -24,21 +24,33 @@ _SHORTHAND_OR_VIETNAMESE = re.compile(
     re.IGNORECASE,
 )
 
-_SUGGESTION_RULES: list[tuple[tuple[str, ...], str]] = [
+_SUGGESTION_RULES: list[tuple[re.Pattern[str], str]] = [
     (
-        ("thesis", "credit", "credits", "khóa luận", "khoa luan", "luận văn", "đăng kí", "dang ki", "tín chỉ"),
+        re.compile(
+            r"(?<!\w)(?:thesis|khóa luận|khoa luan|luận văn|đăng kí|dang ki)(?!\w)",
+            re.IGNORECASE,
+        ),
         "Can I register my thesis with 118 credits?",
     ),
     (
-        ("card", "studnet", "thẻ", "mất", "làm lại", "student id"),
+        re.compile(
+            r"(?<!\w)(?:card|studnet|thẻ|mất|làm lại|student id)(?!\w)",
+            re.IGNORECASE,
+        ),
         "I lost my student card",
     ),
     (
-        ("tuition", "fee", "retake", "học phí", "hoc phi", "học lại"),
+        re.compile(
+            r"(?<!\w)(?:tuition|fee|retake|học phí|hoc phi|học lại)(?!\w)",
+            re.IGNORECASE,
+        ),
         "Tuition for 18 credits and 2 retake",
     ),
     (
-        ("library", "thư viện", "thu vien"),
+        re.compile(
+            r"(?<!\w)(?:library|thư viện|thu vien)(?!\w)",
+            re.IGNORECASE,
+        ),
         "Where is the library?",
     ),
 ]
@@ -60,18 +72,21 @@ def format_sources(sources: list[dict]) -> str:
 
 
 def has_mixed_or_shorthand(text: str) -> bool:
-    """Detect non-ASCII Vietnamese characters or common Vietnamese/shorthand tokens."""
-    if any(ord(ch) > 127 for ch in text):
+    """Detect non-ASCII Vietnamese letters or common Vietnamese/shorthand tokens."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a str")
+    if any(ch.isalpha() and ord(ch) > 127 for ch in text):
         return True
     return bool(_SHORTHAND_OR_VIETNAMESE.search(text))
 
 
 def suggest_english_queries(text: str) -> list[str]:
     """Return matching full-English example questions for mixed or shorthand input."""
-    lowered = text.lower()
+    if not isinstance(text, str):
+        raise TypeError("text must be a str")
     suggestions: list[str] = []
-    for keywords, example in _SUGGESTION_RULES:
-        if any(kw in lowered for kw in keywords) and example not in suggestions:
+    for pattern, example in _SUGGESTION_RULES:
+        if pattern.search(text) and example not in suggestions:
             suggestions.append(example)
     return suggestions
 
