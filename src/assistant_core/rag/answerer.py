@@ -126,7 +126,7 @@ class RagAnswerer:
                     sources=[sources[i] for i in draft.source_ids],
                 )
             except ProviderError as exc:
-                log.warning("llm attempt %d failed: %s", attempt + 1, exc)
+                log.warning("llm attempt %d failed: %s", attempt + 1, type(exc).__name__)
         return Response(
             answer=f"{top.title}: {top.text}",
             intent=Intent.RULE,
