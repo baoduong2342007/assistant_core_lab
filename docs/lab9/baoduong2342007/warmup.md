@@ -24,3 +24,7 @@ Trong PowerShell có thể dùng `curl.exe` cho hai lệnh HTTP. Mỗi container
 | Thêm một comment vào `requirements.txt` | Docker chép lại danh sách phụ thuộc, chạy lại `pip install` và chép lại code vì đầu vào của layer phụ thuộc đã đổi. |
 
 Đã dừng các container warm-up sau khi kiểm tra. Xem [H2](reading.md) và [bàn giao tích hợp](integration.md).
+
+## CI của PR warm-up
+
+Foundation trên Python 3.10 và 3.12 đều xanh ở commit warm-up `f624ec9`. [Ảnh kết quả](foundation.png) · [Lượt chạy trên GitHub](https://github.com/baoduong2342007/assistant_core_lab/actions/runs/47835584160)
