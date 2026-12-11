@@ -1,0 +1,394 @@
+﻿=== 1. Docker versions ===
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+29.10.1 (linux/x86_64)
+
+=== 2. docker run --rm hello-world ===
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+=== 3. Build hello-api:1.0 from scratch copy (D1-D4) ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:26 char:5
++     docker build --progress=plain -t hello-api:1.0 $scratch
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 740B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 71B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM 
+docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 
+0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 1.57kB done
+#5 DONE 0.1s
+
+#6 [2/5] WORKDIR /app
+#6 DONE 0.0s
+
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 3.145 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#8 3.365   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#8 3.454 Collecting uvicorn==0.30.6 (from -r requirements.txt (line 2))
+#8 3.492   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#8 3.569 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 3.606   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#8 4.132 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.0->-r 
+requirements.txt (line 1))
+#8 4.169   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 4.282 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 4.320   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 4.377 Collecting click>=7.0 (from uvicorn==0.30.6->-r requirements.txt (line 2))
+#8 4.414   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 4.459 Collecting h11>=0.8 (from uvicorn==0.30.6->-r requirements.txt (line 2))
+#8 4.497   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 4.540 Collecting annotated-types>=0.6.0 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 4.578   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 5.978 Collecting pydantic-core==2.50.5 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 6.016   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 
+kB)
+#8 6.065 Collecting typing-inspection>=0.4.4 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 6.107   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 6.167 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 6.204   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 6.254 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt 
+(line 1))
+#8 6.291   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 6.347 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#8 6.400 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#8 6.448 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 6.500 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 6.539 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 6.629 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 7.309    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 3.1 MB/s eta 0:00:00
+#8 7.345 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#8 7.387 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 7.427 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 7.464 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 7.520 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 7.559 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 7.641 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, uvicorn, 
+typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+#8 9.001 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.0 h11-0.16.0 idna-3.22 
+pydantic-2.14.4 pydantic-core-2.50.5 starlette-0.38.6 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.30.6
+#8 9.001 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment 
+instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want 
+to suppress this warning.
+#8 9.212 
+#8 9.212 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 9.212 [notice] To update, run: pip install --upgrade pip
+#8 DONE 9.5s
+
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 1.6s done
+#10 exporting manifest sha256:f7ec0642eda55853c9622243e3898470ced1988678a67fdb53f1331c9f66b0bb 0.0s done
+#10 exporting config sha256:b7fbc96fe77f9c8b93005ff64411ded95e8aa942480e619138e0a6c0bc398f98 0.0s done
+#10 exporting attestation manifest sha256:4213242409b5fc82d68f668355ae8388e048ca04d3b38d44f79222b1cc64e2b5 0.0s done
+#10 exporting manifest list sha256:463ab78750af6886fdcb42c5bc8ceb5863e3f39cacd86e4763ac94188828f99d 0.0s done
+#10 naming to docker.io/library/hello-api:1.0
+#10 naming to docker.io/library/hello-api:1.0 done
+#10 unpacking to docker.io/library/hello-api:1.0
+#10 unpacking to docker.io/library/hello-api:1.0 0.9s done
+#10 DONE 2.6s
+
+=== 4. Run two containers on 127.0.0.1:8000 and 127.0.0.1:8001 ===
+ec3abea6a69e98cf1b588112ba97e9fd5cc415f0db83bc5c47c2bf515fd5aa71
+f03423dc0fa9d0a1ecc72596c51a0088f3d9a665654985b1d7b09faebbca2044
+NAMES                 IMAGE           STATUS         PORTS
+simble2k-hello-8001   hello-api:1.0   Up 3 seconds   127.0.0.1:8001->8000/tcp
+simble2k-hello-8000   hello-api:1.0   Up 4 seconds   127.0.0.1:8000->8000/tcp
+--- GET http://127.0.0.1:8000/hello/Lan ---
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 08:31:51 GMT
+server: uvicorn
+content-length: 25
+content-type: application/json
+
+{"message":"Hello, Lan!"}
+
+--- GET http://127.0.0.1:8001/hello/Lan ---
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 08:31:51 GMT
+server: uvicorn
+content-length: 25
+content-type: application/json
+
+{"message":"Hello, Lan!"}
+
+--- Stop warm-up 1.0 containers ---
+simble2k-hello-8000
+simble2k-hello-8001
+
+=== 5. Cache test A: modify greeting -> build hello-api:1.1 (pip layer CACHED) ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:47 char:5
++     docker build --progress=plain -t hello-api:1.1 $scratch
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 740B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 71B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.53kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM 
+docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 
+0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 exporting manifest sha256:e8829f558fc16abbf8f5588961706be1af2693e559320c68291a0c34a87bdd56 0.0s done
+#10 exporting config sha256:5e8205e635e45f24e7448c4f6550c4876d49873d1a27d9aa48794c721d77cd06
+#10 exporting config sha256:5e8205e635e45f24e7448c4f6550c4876d49873d1a27d9aa48794c721d77cd06 0.0s done
+#10 exporting attestation manifest sha256:1a4254e2e01ac58df3d2561090eacb44035b5f5f15d71c3b445adac297ad75ec 0.0s done
+#10 exporting manifest list sha256:3a17881cece27269760d625b6fb42f7734f7b9cfdcc91bc4a483f9e88f87e470 0.0s done
+#10 naming to docker.io/library/hello-api:1.1 done
+#10 unpacking to docker.io/library/hello-api:1.1 0.0s done
+#10 DONE 0.3s
+059b99f5b1419a668173b42390a28baf3b2723c047d0ce05d687e82920f37c12
+--- GET http://127.0.0.1:8001/hello/Lan (hello-api:1.1) ---
+HTTP/1.1 200 OK
+date: Fri, 11 Dec 2026 08:31:58 GMT
+server: uvicorn
+content-length: 28
+content-type: application/json
+
+{"message":"Xin chao, Lan!"}
+
+simble2k-hello-8001
+
+=== 6. Cache test B: rebuild hello-api:1.1 unchanged (all layers CACHED) ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:57 char:5
++     docker build --progress=plain -t hello-api:1.1 $scratch
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 740B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 71B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 69B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM 
+docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 
+0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY hello_api.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:e8829f558fc16abbf8f5588961706be1af2693e559320c68291a0c34a87bdd56 done
+#10 exporting config sha256:5e8205e635e45f24e7448c4f6550c4876d49873d1a27d9aa48794c721d77cd06 done
+#10 exporting attestation manifest sha256:a7990c1c52c1e3423ce30790ce190ceeaf1154b5596f512349c53d54f0a22fe5 0.0s done
+#10 exporting manifest list sha256:8369e564de3ef09cae32956da58d9ab6176fc7c6932ceb289b595d551bd7a9f7
+#10 exporting manifest list sha256:8369e564de3ef09cae32956da58d9ab6176fc7c6932ceb289b595d551bd7a9f7 0.0s done
+#10 naming to docker.io/library/hello-api:1.1 done
+#10 unpacking to docker.io/library/hello-api:1.1 done
+#10 DONE 0.1s
+
+=== 7. Cache test C: touch requirements.txt -> pip install layer invalidated ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:63 char:5
++     docker build --progress=plain -t hello-api:1.1-nocache $scratch
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 740B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 71B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 144B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM 
+docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 
+0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 2.794 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#8 2.918   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#8 2.998 Collecting uvicorn==0.30.6 (from -r requirements.txt (line 2))
+#8 3.031   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#8 3.112 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 3.146   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#8 3.446 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.0->-r 
+requirements.txt (line 1))
+#8 3.479   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 3.579 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 3.613   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 3.671 Collecting click>=7.0 (from uvicorn==0.30.6->-r requirements.txt (line 2))
+#8 3.704   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 3.744 Collecting h11>=0.8 (from uvicorn==0.30.6->-r requirements.txt (line 2))
+#8 3.777   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 3.819 Collecting annotated-types>=0.6.0 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 3.853   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 5.077 Collecting pydantic-core==2.50.5 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 5.110   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 
+kB)
+#8 5.154 Collecting typing-inspection>=0.4.4 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 5.187   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 5.242 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 5.276   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 5.326 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt 
+(line 1))
+#8 5.360   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 5.404 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#8 5.447 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#8 5.485 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 5.528 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 5.561 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 5.644 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 6.314    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 3.1 MB/s eta 0:00:00
+#8 6.347 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#8 6.386 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 6.421 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 6.455 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 6.499 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 6.531 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 6.624 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, uvicorn, 
+typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+#8 7.968 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.0 h11-0.16.0 idna-3.22 
+pydantic-2.14.4 pydantic-core-2.50.5 starlette-0.38.6 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.30.6
+#8 7.969 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment 
+instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want 
+to suppress this warning.
+#8 8.186 
+#8 8.186 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 8.186 [notice] To update, run: pip install --upgrade pip
+#8 DONE 8.4s
+
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 1.6s done
+#10 exporting manifest sha256:989a71d254fb3b23771089dc5a549629cd07217b1202e1d2142e2e001b02e037 0.0s done
+#10 exporting config sha256:99074fd09e4a49336978fd75e4ae39c349fcf9833483fc807828af133e0ba159 0.0s done
+#10 exporting attestation manifest sha256:4ce87459536bc554bedf0672f2ad0cf9ea1e8230b008cd2a71e8601c633d0879 0.0s done
+#10 exporting manifest list sha256:793420d0921c6ce8c1899d18c45b096c7d2758b71283905d75da089e39d8c7ed 0.0s done
+#10 naming to docker.io/library/hello-api:1.1-nocache
+#10 naming to docker.io/library/hello-api:1.1-nocache done
+#10 unpacking to docker.io/library/hello-api:1.1-nocache
+#10 unpacking to docker.io/library/hello-api:1.1-nocache 0.8s done
+#10 DONE 2.6s
+
+=== 8. Cleanup check (no leftover simble2k-hello containers) ===
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
