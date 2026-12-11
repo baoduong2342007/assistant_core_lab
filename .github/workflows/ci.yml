@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, integration/lab09]
 
 jobs:
   test-and-lint:
@@ -33,9 +33,11 @@ jobs:
         run: |
           ! git grep -E "<<<<<<<|=======|>>>>>>>" src/ tests/ ui/ practice/ redteam/ scripts/ sql/
 
-      - name: Run Pytest suite
+      - name: Unit and integration tests
+        run: pytest -q
+
+      - name: Run practice Pytest suite
         run: |
-          python -m pytest -q
           python -m pytest -q practice/test_mini_search.py
           python -m pytest -q practice/test_hello_api.py
           python -m pytest -q practice/test_school_repo.py
@@ -74,3 +76,48 @@ jobs:
       - name: Check blind exceptions with Ruff (BLE)
         run: |
           python -m ruff check --select BLE .
+
+  test:
+    needs: test-and-lint
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check test-and-lint matrix result
+        run: |
+          if [ "${{ needs.test-and-lint.result }}" != "success" ]; then
+            echo "test-and-lint matrix failed (result=${{ needs.test-and-lint.result }})"
+            exit 1
+          fi
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build API image
+        run: docker build -t study-assistant-api:${{ github.sha }} .
+
+      - name: Build UI image
+        run: docker build -f Dockerfile.ui -t study-assistant-ui:${{ github.sha }} .
+
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name api -p 8000:8000 -e LLM_PROVIDER=stub study-assistant-api:${{ github.sha }}
+          healthy=false
+          for i in $(seq 1 20); do
+            if curl -fs http://127.0.0.1:8000/health; then
+              healthy=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$healthy" != "true" ]; then
+            echo "API container failed to become healthy within 20s"
+            docker logs api || true
+            docker rm -f api || true
+            exit 1
+          fi
+          curl -fs -X POST http://127.0.0.1:8000/v1/chat -H "Content-Type: application/json" -d '{"message":"hi"}'
+          docker rm -f api || true
