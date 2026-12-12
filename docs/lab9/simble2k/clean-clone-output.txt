@@ -1,0 +1,132 @@
+﻿=== 1. Clean Clone Revision & Docker Versions ===
+HEAD: 37851b5f92509448e366a59b0eac84769386a4ed
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+
+=== 2. scripts/check_lab9.py (from clean clone root) ===
+python : 
+At line:33 char:9
++         python -m pip install -q pyyaml
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+[ OK ] Dockerfile exists
+[ OK ] starts FROM a slim Python image
+[ OK ] copies requirements.txt BEFORE the code (layer cache)
+[ OK ] installs dependencies without cache
+[ OK ] does not run as root
+[ OK ] server listens on 0.0.0.0:8000
+[ OK ] no secret in the Dockerfile
+[ OK ] .dockerignore excludes .env
+[ OK ] .dockerignore excludes .venv
+[ OK ] .dockerignore excludes *.db
+[ OK ] compose has an 'api' service
+[ OK ] compose has a 'ui' service
+[ OK ] ui talks to http://api:8000
+[ OK ] api reads secrets from .env
+[ OK ] database on a named volume
+[ OK ] CI runs on pull requests
+[ OK ] CI runs ruff
+[ OK ] CI runs pytest
+[ OK ] CI builds the Docker image
+
+19 OK, 0 to fix
+exit=0
+
+=== 3. docker compose ps & /health (before restart) ===
+NAME                          IMAGE                     COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+lab09-simble2k-verify-api-1   study-assistant-api:0.9   "uvicorn assistant_a…"   api       About a minute ago   Up About a minute (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+lab09-simble2k-verify-ui-1    study-assistant-ui:0.9    "streamlit run ui/ap…"   ui        About a minute ago   Up About a minute             0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+--- GET /health ---
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 05:20:32 GMT
+server: uvicorn
+content-length: 33
+content-type: application/json
+
+{"status":"ok","version":"1.0.0"}
+
+=== 4. Pre-restart GET /v1/feedback & GET /v1/stats (X-API-Key: <REDACTED>) ===
+--- GET /v1/feedback ---
+[{"request_id":"e96bd57c65fd","rating":1,"comment":null,"id":1,"created_at":"2026-12-12T05:19:44.956288"}]
+
+--- GET /v1/stats ---
+[{"intent":"fee","requests":1,"avg_latency_ms":2.7,"unresolved":0}]
+
+=== 5. Restart stack WITHOUT -v (docker compose down -> docker compose up -d) ===
+docker :  Container lab09-simble2k-verify-ui-1 Stopping 
+At line:54 char:5
++     docker compose -p lab09-simble2k-verify down
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab0...-ui-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container lab09-simble2k-verify-ui-1 Stopped 
+ Container lab09-simble2k-verify-ui-1 Removing 
+ Container lab09-simble2k-verify-ui-1 Removed 
+ Container lab09-simble2k-verify-api-1 Stopping 
+ Container lab09-simble2k-verify-api-1 Stopped 
+ Container lab09-simble2k-verify-api-1 Removing 
+ Container lab09-simble2k-verify-api-1 Removed 
+ Network lab09-simble2k-verify_default Removing 
+ Network lab09-simble2k-verify_default Removed 
+docker :  Network lab09-simble2k-verify_default Creating 
+At line:55 char:5
++     docker compose -p lab09-simble2k-verify up -d
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network lab09-...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network lab09-simble2k-verify_default Created 
+ Container lab09-simble2k-verify-api-1 Creating 
+ Container lab09-simble2k-verify-api-1 Created 
+ Container lab09-simble2k-verify-ui-1 Creating 
+ Container lab09-simble2k-verify-ui-1 Created 
+ Container lab09-simble2k-verify-api-1 Starting 
+ Container lab09-simble2k-verify-api-1 Started 
+ Container lab09-simble2k-verify-api-1 Waiting 
+ Container lab09-simble2k-verify-api-1 Healthy 
+ Container lab09-simble2k-verify-ui-1 Starting 
+ Container lab09-simble2k-verify-ui-1 Started 
+NAME                          IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab09-simble2k-verify-api-1   study-assistant-api:0.9   "uvicorn assistant_a…"   api       7 seconds ago   Up 7 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+lab09-simble2k-verify-ui-1    study-assistant-ui:0.9    "streamlit run ui/ap…"   ui        7 seconds ago   Up Less than a second    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+--- GET /health (after restart) ---
+HTTP/1.1 200 OK
+date: Sat, 12 Dec 2026 05:20:44 GMT
+server: uvicorn
+content-length: 33
+content-type: application/json
+
+{"status":"ok","version":"1.0.0"}
+
+=== 6. Post-restart GET /v1/feedback & GET /v1/stats (proving SQLite volume persistence) ===
+--- GET /v1/feedback (after restart) ---
+[{"request_id":"e96bd57c65fd","rating":1,"comment":null,"id":1,"created_at":"2026-12-12T05:19:44.956288"}]
+
+--- GET /v1/stats (after restart) ---
+[{"intent":"fee","requests":1,"avg_latency_ms":2.7,"unresolved":0}]
+
+=== 7. Stop Compose stack cleanly (volume preserved, ports 8000/8501 freed) ===
+docker :  Container lab09-simble2k-verify-ui-1 Stopping 
+At line:74 char:5
++     docker compose -p lab09-simble2k-verify down
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab0...-ui-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container lab09-simble2k-verify-ui-1 Stopped 
+ Container lab09-simble2k-verify-ui-1 Removing 
+ Container lab09-simble2k-verify-ui-1 Removed 
+ Container lab09-simble2k-verify-api-1 Stopping 
+ Container lab09-simble2k-verify-api-1 Stopped 
+ Container lab09-simble2k-verify-api-1 Removing 
+ Container lab09-simble2k-verify-api-1 Removed 
+ Network lab09-simble2k-verify_default Removing 
+ Network lab09-simble2k-verify_default Removed 
+DRIVER    VOLUME NAME
+local     lab09-simble2k-verify_assistant-data
+
