@@ -1,0 +1,72 @@
+Lab 09 warm-up | 2026-12-07 (Asia/Bangkok)
+Docker version 29.9.3, build 5457199
+Docker Compose version v5.7.0
+
+> docker build --progress=plain -t hello-api:1.0 . [starter]
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#6 [3/5] COPY requirements.txt .
+#6 CACHED
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+
+> docker run -d --rm --name lab09-warmup-8000-62c3d416 -p 127.0.0.1:8000:8000 hello-api:1.0
+6bccb162771c3824ae95d200beb6be5b978dfd317da202794e2c8ee78446be68
+> docker run -d --rm --name lab09-warmup-8001-62c3d416 -p 127.0.0.1:8001:8000 hello-api:1.0
+cb790c6a0d296063bfe2bb79be565436cdc0d05d5e0e3fe677e45a333927e0d8
+> GET http://127.0.0.1:8000/hello/Lan
+HTTP 200 {"message":"Hello, Lan!"}
+> GET http://127.0.0.1:8001/hello/Lan
+HTTP 200 {"message":"Hello, Lan!"}
+
+> docker build --progress=plain -t hello-api:1.1 . [greeting-changed]
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+#6 [2/5] WORKDIR /app
+#6 CACHED
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+
+> docker stop lab09-warmup-8001-62c3d416
+lab09-warmup-8001-62c3d416
+> docker run -d --rm --name lab09-warmup-v11-62c3d416 -p 127.0.0.1:8001:8000 hello-api:1.1
+81b1860790b86cb519dbe0eefc21c31a449073c80d0b66888809f0d21e8bc691
+> GET http://127.0.0.1:8001/hello/Lan
+HTTP 200 {"message":"Xin chào, Lan!"}
+
+> docker build --progress=plain -t hello-api:1.1 . [no-changes]
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+#6 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+#9 [5/5] COPY hello_api.py .
+#9 CACHED
+
+> docker build --progress=plain -t hello-api:1.1-requirements-check . [requirements-changed]
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+#6 [2/5] WORKDIR /app
+#6 CACHED
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.0s
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 DONE 5.3s
+#9 [5/5] COPY hello_api.py .
+#9 DONE 0.0s
+
+> docker stop lab09-warmup-8000-62c3d416
+lab09-warmup-8000-62c3d416
+> docker stop lab09-warmup-v11-62c3d416
+lab09-warmup-v11-62c3d416
